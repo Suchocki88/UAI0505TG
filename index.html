@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 5.5 Teacher's Guide - Probability in Your Daily Life</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 0;
+            margin: 0;
+            height: 100vh;
+            overflow: hidden;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            height: 1600px;
+            overflow-y: scroll;
+            position: relative;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .header .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+            color: white;
+        }
+        
+        .header .lesson-meta {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+            color: white;
+        }
+        
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        
+        .print-button:hover {
+            background: #45a049;
+        }
+        
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            body {
+                background: white;
+            }
+        }
+        
+        .content {
+            padding: 2rem;
+        }
+        
+        .section {
+            margin-bottom: 2rem;
+        }
+        
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin: 1.5rem 0 0.75rem 0;
+        }
+        
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin: 1rem 0 0.5rem 0;
+            font-weight: 600;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .tip-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .highlight-box {
+            background: #fff9c4;
+            border-left: 4px solid #fbc02d;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        
+        .script-box {
+            background: #fafafa;
+            border: 2px solid #ddd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+        
+        .script-label {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            font-weight: bold;
+        }
+        
+        ul, ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        li {
+            margin: 0.5rem 0;
+        }
+        
+        strong {
+            color: #667eea;
+            font-weight: 600;
+        }
+        
+        .timeline {
+            margin: 1.5rem 0;
+        }
+        
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 100px 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-content h4 {
+            margin-top: 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+            vertical-align: top;
+        }
+        
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        
+        .checkmark {
+            color: #4caf50;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Lesson 5.5: Probability in Your Daily Life</h1>
+            <div class="subtitle">Teacher's Guide</div>
+            <div class="lesson-meta">
+                Chapter 5: Magic from Math | Lesson Type: Discussion Day | Duration: 50 minutes
+            </div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+        
+        <div class="content">
+            <div class="section">
+                <h2>Lesson Overview</h2>
+                <p>This Discussion Day bridges from AI's probability thinking (Lessons 5.1-5.2) and pattern recognition limits (Lessons 5.3-5.4) to students' own use of probability in daily decision-making. Through a Gallery Walk activity, students analyze real-life scenarios requiring probability assessment, then develop heuristics for when to trust predictions—from AI or any source.</p>
+                
+                <div class="highlight-box">
+                    <strong>Main Learning Goal:</strong> Students develop heuristics for when to trust AI predictions: stable domains with rich training data (trust more), novel situations or changing contexts (trust less), high-stakes decisions (verify independently).
+                </div>
+
+                <div class="info-box">
+                    <strong>Why Gallery Walk?</strong> This activity gets students moving through 8 different probability scenarios. Teams rotate through stations, alternating which questions they answer (A&B at first station, C&D at second, etc.). This builds collaborative knowledge, creates visual documentation of class thinking, and maintains high engagement through movement and variety.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Learning Objectives</h2>
+                <p>By the end of this lesson, students will be able to:</p>
+                <ul>
+                    <li>Recognize that they already use probability thinking constantly in daily decisions</li>
+                    <li>Identify factors that make probability predictions reliable vs. unreliable</li>
+                    <li>Distinguish between situations where AI has advantages and where humans do</li>
+                    <li>Create heuristics (practical rules) for evaluating probability-based predictions</li>
+                    <li>Connect mathematical concepts from 5.3-5.4 to real-world trust decisions</li>
+                    <li>Calibrate trust based on data quality, pattern stability, stakes, and context</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>Before Class</h2>
+                
+                <h3>Materials Needed</h3>
+                <ul>
+                    <li><strong>8 large poster sheets</strong> (one per Gallery Walk station) - or large paper taped to walls</li>
+                    <li><strong>8 Gallery Walk scenario PDFs</strong> (provided separately) - print and post around room</li>
+                    <li><strong>Markers</strong> at each station (multiple colors recommended)</li>
+                    <li><strong>Student-facing Lesson 5.5 guide</strong> (distributed or projected)</li>
+                    <li><strong>Field journals</strong> for reflection</li>
+                </ul>
+
+                <h3>Room Setup</h3>
+                <div class="tip-box">
+                    <strong>Gallery Walk Setup:</strong>
+                    <ol>
+                        <li>Post 8 Gallery Walk scenario sheets around room (walls, whiteboards, windows)</li>
+                        <li>Place large blank poster paper below or beside each scenario</li>
+                        <li>Leave markers at each station</li>
+                        <li>Space stations to avoid crowding (use entire room perimeter if possible)</li>
+                        <li>Number stations 1-8 clearly</li>
+                    </ol>
+                    <strong>Note:</strong> If you have fewer teams, you can use fewer stations. A class with 4 teams (16 students) could use 4-6 stations effectively.
+                </div>
+
+                <h3>Content Preparation</h3>
+                <ul>
+                    <li>Review Lessons 5.1-5.4 concepts students should apply today</li>
+                    <li>Read through all 8 Gallery Walk scenarios (PDFs provided)</li>
+                    <li>Be ready to explain the alternating question pattern (A&B, then C&D, then A&B...)</li>
+                    <li>Prepare for team discussions: review "what to look for" guidance for each question</li>
+                    <li>Have field journal prompts ready to display</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Timing Note:</strong> Gallery Walk duration depends on number of stations and teams. Watch and listen—rotate teams when productive discussion seems complete at most stations, not by rigid timer. Typical: 3-5 minutes per station.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⏱️ Lesson Flow (50 minutes)</h2>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0-5 min</div>
+                        <div class="timeline-content">
+                            <h4>Opening: Framing Probability in Daily Life</h4>
+                            <div class="script-box">
+                                <div class="script-label">SUGGESTED OPENING</div>
+                                "In the past few lessons, you learned how AI uses probability to make predictions, and you discovered the mathematical limits of pattern recognition. Today's question: How do YOU use probability thinking in your own life? And how can understanding AI's approach help you make better decisions about when to trust predictions—from AI or anywhere else?"
+                            </div>
+                            <p><strong>Set up the activity:</strong></p>
+                            <ul>
+                                <li>Explain Gallery Walk: 8 stations with real-life probability scenarios</li>
+                                <li>Emphasize the alternating pattern: A&B at first station, C&D at second, A&B at third, etc.</li>
+                                <li>"You'll apply concepts from Lessons 5.1-5.4 to everyday situations"</li>
+                                <li>"Goal: Develop heuristics—practical rules for when to trust predictions"</li>
+                            </ul>
+                            <p><strong>Assign team starting positions</strong> (each team begins at different station)</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">5-30 min</div>
+                        <div class="timeline-content">
+                            <h4>Gallery Walk Activity (Approx. 25 minutes)</h4>
+                            <p><strong>Your role during Gallery Walk:</strong></p>
+                            <ul>
+                                <li><strong>Circulate and listen</strong> - move from station to station observing team discussions</li>
+                                <li><strong>Ask probing questions</strong> if teams are stuck or surface-level</li>
+                                <li><strong>Note interesting insights</strong> to highlight during synthesis</li>
+                                <li><strong>Watch for misconceptions</strong> about probability, patterns, or trust</li>
+                                <li><strong>Time rotations</strong> - signal when to move (verbal cue or bell)</li>
+                                <li><strong>Take photos</strong> of posters for documentation</li>
+                            </ul>
+
+                            <div class="tip-box">
+                                <strong>Rotation Timing:</strong> Watch the room. When most teams have finished writing and discussion is winding down, signal rotation. Typical: 3-5 minutes per station depending on scenario complexity and class size.
+                            </div>
+
+                            <div class="warning-box">
+                                <strong>Common Issue:</strong> Teams forgetting which questions to answer (A&B vs C&D). Remind teams as needed: "First station = A&B, Second station = C&D, and alternate from there."
+                            </div>
+
+                            <p><strong>Questions to ask teams:</strong></p>
+                            <ul>
+                                <li>"What makes this prediction reliable or unreliable?"</li>
+                                <li>"How does this connect to Lesson 5.3 or 5.4?"</li>
+                                <li>"Would you trust this prediction? Why or why not?"</li>
+                                <li>"What would increase your confidence here?"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">30-42 min</div>
+                        <div class="timeline-content">
+                            <h4>Team Discussion Questions (12 minutes)</h4>
+                            <p>After Gallery Walk, teams return to seats and discuss four synthesis questions. They'll discuss in teams first, then you can facilitate selective whole-class sharing.</p>
+
+                            <p><strong>Your role:</strong></p>
+                            <ul>
+                                <li>Display the four discussion questions from student guide</li>
+                                <li>Circulate and listen to team discussions (8-10 min)</li>
+                                <li>Use "what to look for" guidance (below) to assess understanding</li>
+                                <li>Optional: Pull select insights into brief whole-class discussion (2-4 min)</li>
+                            </ul>
+
+                            <div class="info-box">
+                                <strong>The Four Questions:</strong>
+                                <ol>
+                                    <li>Patterns in Reliability</li>
+                                    <li>Human vs. AI Probability Thinking</li>
+                                    <li>Trust Heuristics (creating practical rules)</li>
+                                    <li>Connecting to Lessons 5.3-5.4</li>
+                                </ol>
+                                <em>See detailed "What to Look For" section below for assessment guidance</em>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">42-50 min</div>
+                        <div class="timeline-content">
+                            <h4>Field Journal Reflection (8 minutes)</h4>
+                            <p>Students work individually on five reflection questions. This is assessed for mastery points.</p>
+
+                            <p><strong>Your role:</strong></p>
+                            <ul>
+                                <li>Display field journal prompts</li>
+                                <li>Circulate quietly while students write</li>
+                                <li>Answer clarification questions</li>
+                                <li>Note common themes for tomorrow</li>
+                            </ul>
+
+                            <div class="tip-box">
+                                <strong>If time is tight:</strong> Field journal can continue into start of next class or be completed as homework. The Gallery Walk and team discussions are the priority for class time.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📝 Assessing Team Discussion Responses</h2>
+                <p>Use this guidance while circulating during team discussions. Listen for depth of thinking and connection to concepts.</p>
+
+                <h3>Question 1: Patterns in Reliability</h3>
+                <p><em>"Probability predictions are more reliable when _____ and less reliable when _____."</em></p>
+                
+                <p><strong>Strong responses identify:</strong></p>
+                <ul>
+                    <li>Multiple factors: data quality, pattern stability, time horizon, individual vs. aggregate</li>
+                    <li>Specific scenarios from Gallery Walk as evidence</li>
+                    <li>Understanding that reliability is a spectrum, not binary</li>
+                </ul>
+
+                <p><strong>Example:</strong> "More reliable when patterns are stable and there's lots of historical data (like weather tomorrow), less reliable when situations are novel or involve individual behavior (like whether I'll like a specific show)."</p>
+
+                <p><strong>If teams struggle:</strong> "Think about Station 7—why was tomorrow's weather more reliable? Which scenarios had the most reliable predictions?"</p>
+
+                <h3>Question 2: Human vs. AI Probability Thinking</h3>
+                <p><em>"Where do humans/AI have advantages in making probability-based predictions?"</em></p>
+
+                <p><strong>Strong responses identify:</strong></p>
+                <ul>
+                    <li><strong>AI advantages:</strong> Processing massive datasets, finding patterns humans miss, consistency, no emotional bias</li>
+                    <li><strong>Human advantages:</strong> Understanding personal context, considering meaning/values, recognizing novel situations, understanding causation (not just correlation)</li>
+                    <li>Specific examples from Gallery Walk scenarios</li>
+                    <li>Recognition that advantages are complementary, not competitive</li>
+                </ul>
+
+                <p><strong>Example:</strong> "Station 8—AI can process thousands of students' data to find patterns, but the counselor understands personal character ('you're someone who rises to challenges')—that's about understanding, not just correlating grades."</p>
+
+                <p><strong>If teams struggle:</strong> "Look at Station 8—what could the AI see that the counselor couldn't? What could the counselor see that AI couldn't?"</p>
+
+                <h3>Question 3: Trust Heuristics</h3>
+                <p><em>"Create 3-5 heuristics for deciding when to trust probability predictions."</em></p>
+
+                <p><strong>Strong responses create:</strong></p>
+                <ul>
+                    <li>3-5 specific, actionable rules</li>
+                    <li>Coverage of multiple dimensions (data quality, pattern stability, stakes, individual vs. aggregate, time horizon)</li>
+                    <li>Recognition that trust should be calibrated, not absolute</li>
+                    <li>Connection to Gallery Walk scenarios</li>
+                </ul>
+
+                <p><strong>Example heuristics:</strong></p>
+                <ul>
+                    <li>"Trust more when: stable historical data and patterns haven't changed recently"</li>
+                    <li>"Be skeptical when: predictions about individual behavior rather than groups"</li>
+                    <li>"Verify independently when: stakes are high even if confidence seems high"</li>
+                    <li>"Question when: data source unclear or sample size small"</li>
+                </ul>
+
+                <p><strong>If teams struggle:</strong> "What made you skeptical in Station 5? Turn that into a rule."</p>
+
+                <h3>Question 4: Connecting to Lessons 5.3-5.4</h3>
+                <p><em>"Choose one scenario and explain using Lesson 5.3-5.4 concepts."</em></p>
+
+                <p><strong>Strong responses:</strong></p>
+                <ul>
+                    <li>Choose specific scenario and explain in depth</li>
+                    <li>Use precise vocabulary: correlation vs. causation, pattern recognition, training data, mathematical limits, randomness, novelty, chaos, understanding, personal context</li>
+                    <li>Explain WHY the limit exists, not just that it does</li>
+                </ul>
+
+                <p><strong>Example:</strong> "Station 4 connects to Lesson 5.4 Experiment 5 about personal predictions. AI relies on correlation—it finds patterns in what groups do, but predicting one person requires personal context that isn't in training data. Your friends might usually go to games, but AI doesn't know they have a test to study for this Friday."</p>
+
+                <p><strong>If teams struggle:</strong> "Which of the five experiment types from 5.4 (randomness, novelty, chaos, understanding, personal context) describes your scenario?"</p>
+            </div>
+
+            <div class="section">
+                <h2>📊 Assessment: Mastery Points (1-2-3-4 Scale)</h2>
+                <p>Students earn mastery points through field journal synthesis (5 questions).</p>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Points</th>
+                            <th>Criteria</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>4 Points<br>(Exemplary)</strong></td>
+                            <td>
+                                • Provides specific, detailed analysis of Gallery Walk scenarios with concrete examples<br>
+                                • Creates sophisticated, well-calibrated trust framework with multiple criteria<br>
+                                • Makes explicit connections between scenarios and Lessons 5.3-5.4 concepts using precise vocabulary<br>
+                                • Demonstrates nuanced understanding of when AI vs. humans have probability advantages<br>
+                                • Shows metacognitive awareness of own probability thinking
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>3 Points<br>(Proficient)<br>FULL CREDIT</strong></td>
+                            <td>
+                                • Describes specific scenarios from Gallery Walk with clear analysis<br>
+                                • Creates practical trust framework with 3-5 criteria addressing key dimensions<br>
+                                • Connects scenarios to concepts from 5.3-5.4 with appropriate vocabulary<br>
+                                • Identifies clear differences between human and AI probability thinking<br>
+                                • Shows understanding of when to trust vs. question predictions
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>2 Points<br>(Developing)</strong></td>
+                            <td>
+                                • Basic description of scenarios but limited analysis<br>
+                                • Trust framework present but vague or incomplete (fewer than 3 criteria)<br>
+                                • Weak connections to Lessons 5.3-5.4 or uses vocabulary incorrectly<br>
+                                • Generic statements about human vs. AI differences<br>
+                                • Surface-level understanding of trust calibration
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><strong>1 Point<br>(Beginning)</strong></td>
+                            <td>
+                                • Minimal engagement with Gallery Walk scenarios<br>
+                                • Little to no trust framework developed<br>
+                                • No meaningful connection to prior learning<br>
+                                • Limited understanding of probability thinking<br>
+                                • Incomplete or off-topic responses
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip-box">
+                    <strong>Grading Focus:</strong> Look for students synthesizing insights across multiple scenarios and connecting to mathematical concepts from 5.3-5.4. The quality of heuristics matters more than length of writing.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>💡 Teaching Strategies</h2>
+                
+                <h3>Facilitating the Gallery Walk</h3>
+                <ul>
+                    <li><strong>Keep teams moving:</strong> If one team spends too long at a station, gently prompt: "What's your key insight here? Write it down and rotate."</li>
+                    <li><strong>Encourage building on ideas:</strong> "Read what the previous team wrote. Do you agree? Disagree? What would you add?"</li>
+                    <li><strong>Prevent overcrowding:</strong> If posters get too full, remind teams to be concise</li>
+                    <li><strong>Celebrate good insights:</strong> When you see strong thinking on posters, acknowledge it: "Team 3 made a great connection here"</li>
+                </ul>
+
+                <h3>Connecting to Lessons 5.3-5.4</h3>
+                <p>Students should constantly reference prior concepts. Prompt connections:</p>
+                <ul>
+                    <li>"Remember Lesson 5.3—AI IS correlation processing. How does that explain this scenario?"</li>
+                    <li>"Which of the five experiments from Lesson 5.4 does this remind you of?"</li>
+                    <li>"You learned pattern recognition has limits. Where do you see those limits here?"</li>
+                </ul>
+
+                <h3>Managing Discussion Depth</h3>
+                <p>You decide how much whole-class discussion to facilitate after team discussions:</p>
+                <ul>
+                    <li><strong>Option A:</strong> Brief (2-3 min) - just highlight a few strong insights you heard</li>
+                    <li><strong>Option B:</strong> Extended (5-8 min) - facilitate deeper whole-class synthesis, but reduce field journal time</li>
+                    <li><strong>Option C:</strong> Team-only - no whole-class discussion, move straight to field journal (gives more reflection time)</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Recommended:</strong> Keep whole-class discussion brief (Option A). Teams have already discussed deeply. Use the time for field journal reflection, which is assessed.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Common Challenges & Solutions</h2>
+                
+                <h3>Challenge: Teams forget which questions to answer (A&B vs C&D)</h3>
+                <p><strong>Solution:</strong> Post a visual reminder: "Station #1 = A&B, Station #2 = C&D, Station #3 = A&B..." Or simply remind teams verbally as they rotate.</p>
+
+                <h3>Challenge: Posters get overcrowded with writing</h3>
+                <p><strong>Solution:</strong> "Teams, be concise. Write your key insight in 1-2 sentences. Quality over quantity." Or have later teams write on sticky notes if poster is full.</p>
+
+                <h3>Challenge: Students treat this as "catch AI failing" rather than developing trust frameworks</h3>
+                <p><strong>Solution:</strong> "This isn't about whether AI is good or bad. It's about developing practical rules for when to trust ANY prediction—AI, human experts, data, marketing. When should you trust? When should you verify?"</p>
+
+                <h3>Challenge: Teams struggle to connect scenarios to Lessons 5.3-5.4</h3>
+                <p><strong>Solution:</strong> Direct them to specific concepts: "Lesson 5.3 said AI is correlation processing. Does this scenario require correlation or understanding? Lesson 5.4 tested five types of limits—which type is this?"</p>
+
+                <h3>Challenge: Discussion becomes too abstract</h3>
+                <p><strong>Solution:</strong> "Give me a concrete example from the Gallery Walk. Which specific scenario? What exactly happened there?"</p>
+            </div>
+
+            <div class="section">
+                <h2>🔗 Connections</h2>
+                
+                <h3>Looking Back</h3>
+                <ul>
+                    <li><strong>Lessons 5.1-5.2:</strong> Today applies AI's probability and confidence concepts to human decision-making</li>
+                    <li><strong>Lessons 5.3-5.4:</strong> Mathematical limits of pattern recognition inform when to trust predictions</li>
+                    <li><strong>Chapter 4:</strong> Bias concepts connect—overconfident predictions based on weak patterns</li>
+                </ul>
+
+                <h3>Looking Forward</h3>
+                <ul>
+                    <li><strong>Lesson 5.6:</strong> Tomorrow students apply probability thinking to creative storytelling</li>
+                    <li><strong>Lesson 5.7:</strong> Developing systematic criteria for evaluating AI predictions</li>
+                    <li><strong>Lesson 5.8:</strong> Synthesizing all Chapter 5 concepts for assessment prep</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <h2>✅ Success Indicators</h2>
+                <p>By lesson end, you should observe:</p>
+                <ul>
+                    <li><span class="checkmark">✓</span> Teams actively discussing scenarios using vocabulary from 5.1-5.4</li>
+                    <li><span class="checkmark">✓</span> Posters showing diverse perspectives and building on ideas</li>
+                    <li><span class="checkmark">✓</span> Students creating specific, actionable trust heuristics (not vague rules)</li>
+                    <li><span class="checkmark">✓</span> Recognition that reliability varies with context (not binary trust/distrust)</li>
+                    <li><span class="checkmark">✓</span> Connections between Gallery Walk scenarios and mathematical concepts</li>
+                    <li><span class="checkmark">✓</span> Field journals showing synthesis across multiple scenarios</li>
+                </ul>
+
+                <div class="warning-box">
+                    <strong>Red Flag:</strong> If students are just describing scenarios without analysis, or creating vague heuristics ("trust when it seems right"), prompt deeper: "What specifically makes this reliable? What criteria are you using?"
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🏠 For Tomorrow</h2>
+                <p>Review field journals tonight to identify:</p>
+                <ul>
+                    <li>Which Gallery Walk scenarios resonated most</li>
+                    <li>Common trust heuristics across the class</li>
+                    <li>Strong connections to 5.3-5.4 concepts to highlight</li>
+                    <li>Misconceptions about probability or trust that need addressing</li>
+                </ul>
+
+                <div class="info-box">
+                    <strong>Tomorrow's Lesson (5.6):</strong> Story Predictions with AI (Project Day). Students apply probability thinking to creative storytelling. Today's frameworks for evaluating predictions will help them guide AI while using their human understanding of meaning, emotion, and narrative surprise.
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📌 Final Notes</h2>
+                <ul>
+                    <li><strong>Gallery Walk is flexible</strong>—adapt number of stations to your class size and room layout</li>
+                    <li><strong>Rotation timing is not rigid</strong>—watch and listen, rotate when productive discussion winds down</li>
+                    <li><strong>Team discussions are primary</strong>—whole-class synthesis is optional if time permits</li>
+                    <li><strong>Field journal is assessed</strong>—protect time for thoughtful individual reflection</li>
+                    <li><strong>Trust frameworks are the goal</strong>—students should leave with practical heuristics they can actually use</li>
+                    <li><strong>Connect constantly to 5.3-5.4</strong>—mathematical concepts should inform practical trust decisions</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.querySelector('.container').style.scrollBehavior = 'smooth';
+    </script>
+</body>
+</html>
